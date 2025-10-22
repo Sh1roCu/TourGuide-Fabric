@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.sh1rocu.tour_guide.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "tour_guide.refmap.json",
+  "mixins": [
+    "common.PlayerListMixin"
+  ],
+  "client": [
+    "accessor.AbstractContainerScreenAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

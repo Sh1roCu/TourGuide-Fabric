@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "tour_guide",
+  "version": "${version}",
+  "name": "Tour Guide",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": " ",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "cn.sh1rocu.tour_guide.client.TourGuideFabricClient"
+    ],
+    "main": [
+      "cn.sh1rocu.tour_guide.TourGuideFabric"
+    ]
+  },
+  "mixins": [
+    "tour_guide.mixins.json",
+    "tour_guide.fabric.mixins.json"
+  ],
+  "accessWidener": "tour_guide.accesswidener",
+  "depends": {
+    "fabricloader": "*",
+    "fabric": "*",
+    "minecraft": [
+      "1.20",
+      "1.20.1"
+    ]
+  }
+}
