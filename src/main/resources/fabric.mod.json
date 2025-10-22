@@ -4,10 +4,11 @@
   "version": "${version}",
   "name": "Tour Guide",
   "description": "",
-  "authors": [],
+  "authors": [
+    "Sh1roCu"
+  ],
   "contact": {},
   "license": "MIT",
-  "icon": " ",
   "environment": "*",
   "entrypoints": {
     "client": [
