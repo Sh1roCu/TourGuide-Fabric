@@ -1,5 +1,6 @@
 package cn.sh1rocu.tour_guide.client;
 
+import io.github.fabricators_of_create.porting_lib.event.client.KeyInputCallback;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -17,7 +18,7 @@ public class TourGuideFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         Network.registerS2CPackets();
         ClientInputEvent.init();
-        ClientInputEvent.onKey();
+        KeyInputCallback.EVENT.register(ClientInputEvent::onKey);
         ClientTickEvents.END_CLIENT_TICK.register(ClientInputEvent::onTick);
         HudRenderCallback.EVENT.register(GuiRenderingEvent::onGuiRender);
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {

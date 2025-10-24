@@ -3,8 +3,6 @@ package studio.fantasyit.tour_guide.client.event;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
-import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.glfw.GLFW;
@@ -54,54 +52,42 @@ public class ClientInputEvent {
         return KeyBindingHelper.registerKeyBinding(key);
     }
 
-    public static void onKey() {
-        ScreenEvents.BEFORE_INIT.register((client, screen, width, height) -> {
-            ScreenKeyboardEvents.afterKeyPress(screen).register((screen_, keyCode, scanCode, modifiers) -> {
-                InputConstants.Key key = InputConstants.getKey(keyCode, scanCode);
-                if (KeyBindingHelper.getBoundKeyOf(KEY_QUIT).equals(key)) {
-                    ClientQuitCounter.keyPressed();
-                }
-                if (KeyBindingHelper.getBoundKeyOf(KEY_SKIP).equals(key)) {
-                    ClientPlayNetworking.send(
-                            C2SInteractTourGuideData.ID,
-                            C2SInteractTourGuideData.toNetwork(C2SInteractTourGuideData.Type.SKIP)
-                    );
-                }
-                if (KeyBindingHelper.getBoundKeyOf(KEY_CHECK_STEP).equals(key)) {
-                    if ((modifiers & GLFW.GLFW_MOD_SHIFT) != 0)
-                        ClientPlayNetworking.send(
-                                C2SInteractTourGuideData.ID,
-                                C2SInteractTourGuideData.toNetwork(C2SInteractTourGuideData.Type.BACK)
-                        );
-                    else
-                        ClientPlayNetworking.send(
-                                C2SInteractTourGuideData.ID,
-                                C2SInteractTourGuideData.toNetwork(C2SInteractTourGuideData.Type.DONE)
-                        );
-                }
-                if (KeyBindingHelper.getBoundKeyOf(KEY_START_TOUR_GUIDE).equals(key)) {
-                    ClientItemTourGuideCounter.keyPressed();
-                }
-                if (KeyBindingHelper.getBoundKeyOf(KEY_SWITCH_ITEM_GUIDE).equals(key)) {
-                    ClientItemTourGuideCounter.offset();
-                }
-                if (key.getValue() == GLFW.GLFW_KEY_LEFT_SHIFT) {
-                    pressingShiftKey = true;
-                }
-            });
-            ScreenKeyboardEvents.afterKeyRelease(screen).register((screen_, keyCode, scanCode, modifiers) -> {
-                InputConstants.Key key = InputConstants.getKey(keyCode, scanCode);
-                if (KeyBindingHelper.getBoundKeyOf(KEY_START_TOUR_GUIDE).equals(key)) {
-                    ClientItemTourGuideCounter.keyReleased();
-                }
-                if (key.getValue() == GLFW.GLFW_KEY_LEFT_SHIFT) {
-                    pressingShiftKey = false;
-                }
-                if (KeyBindingHelper.getBoundKeyOf(KEY_QUIT).equals(key)) {
-                    ClientQuitCounter.keyReleased();
-                }
-            });
-        });
+    public static void onKey(int keyCode, int scancode, int action, int mods) {
+        InputConstants.Key key = InputConstants.getKey(keyCode, scancode);
+        if (action == GLFW.GLFW_PRESS) {
+            if (KeyBindingHelper.getBoundKeyOf(KEY_QUIT).equals(key)) {
+                ClientQuitCounter.keyPressed();
+            }
+            if (KeyBindingHelper.getBoundKeyOf(KEY_SKIP).equals(key)) {
+                ClientPlayNetworking.send(C2SInteractTourGuideData.ID, C2SInteractTourGuideData.toNetwork(C2SInteractTourGuideData.Type.SKIP));
+            }
+            if (KeyBindingHelper.getBoundKeyOf(KEY_CHECK_STEP).equals(key)) {
+                if ((mods & GLFW.GLFW_MOD_SHIFT) != 0)
+                    ClientPlayNetworking.send(C2SInteractTourGuideData.ID, C2SInteractTourGuideData.toNetwork(C2SInteractTourGuideData.Type.BACK));
+                else
+                    ClientPlayNetworking.send(C2SInteractTourGuideData.ID, C2SInteractTourGuideData.toNetwork(C2SInteractTourGuideData.Type.DONE));
+            }
+            if (KeyBindingHelper.getBoundKeyOf(KEY_START_TOUR_GUIDE).equals(key)) {
+                ClientItemTourGuideCounter.keyPressed();
+            }
+            if (KeyBindingHelper.getBoundKeyOf(KEY_SWITCH_ITEM_GUIDE).equals(key)) {
+                ClientItemTourGuideCounter.offset();
+            }
+            if (key.getValue() == GLFW.GLFW_KEY_LEFT_SHIFT) {
+                pressingShiftKey = true;
+            }
+        }
+        if (action == GLFW.GLFW_RELEASE) {
+            if (KeyBindingHelper.getBoundKeyOf(KEY_START_TOUR_GUIDE).equals(key)) {
+                ClientItemTourGuideCounter.keyReleased();
+            }
+            if (key.getValue() == GLFW.GLFW_KEY_LEFT_SHIFT) {
+                pressingShiftKey = false;
+            }
+            if (KeyBindingHelper.getBoundKeyOf(KEY_QUIT).equals(key)) {
+                ClientQuitCounter.keyReleased();
+            }
+        }
     }
 
     public static void onTick(Minecraft client) {
